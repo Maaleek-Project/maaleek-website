@@ -5,6 +5,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import SiteLayout from "./components/SiteLayout";
 import Index from "./pages/Index";
+import BusinessPage from "./pages/BusinessPage";
 import NotFound from "./pages/NotFound";
 import LegalNotice from "./pages/legal/LegalNotice";
 import PrivacyPolicy from "./pages/legal/PrivacyPolicy";
@@ -21,6 +22,7 @@ const App = () => (
         <Routes>
           <Route element={<SiteLayout />}>
             <Route path="/" element={<Index />} />
+            <Route path="/entreprises" element={<BusinessPage />} />
             {/* Pages légales, liées depuis l'application mobile */}
             <Route path="/mentions-legales" element={<LegalNotice />} />
             <Route path="/politique-confidentialite" element={<PrivacyPolicy />} />

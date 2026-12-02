@@ -63,18 +63,22 @@ const PhoneMockup = ({ className }: { className?: string }) => (
         </div>
 
         <p className="font-display text-[17px] font-bold leading-snug text-ink">
-          Cartes de visite <span className="text-primary">numérique.</span>
+          Votre réseau, <span className="text-primary">à jour.</span>
         </p>
 
-        {/* Statistiques */}
-        <div className="grid grid-cols-2 gap-2.5">
-          <div className="rounded-2xl bg-primary p-3 text-white">
-            <p className="text-[10px] text-white/75">Cartes en stock</p>
-            <p className="mt-0.5 font-display text-xl font-bold">48</p>
+        {/* Statistiques (identiques à l'accueil de l'app) */}
+        <div className="grid grid-cols-3 gap-2">
+          <div className="rounded-2xl bg-primary p-2.5 text-white">
+            <p className="text-[9px] leading-tight text-white/75">Cartes disponibles</p>
+            <p className="mt-0.5 font-display text-lg font-bold">48</p>
           </div>
-          <div className="rounded-2xl bg-white p-3 shadow-soft">
-            <p className="text-[10px] text-muted-foreground">Mon réseau</p>
-            <p className="mt-0.5 font-display text-xl font-bold text-ink">312</p>
+          <div className="rounded-2xl bg-white p-2.5 shadow-soft">
+            <p className="text-[9px] leading-tight text-muted-foreground">Mon réseau</p>
+            <p className="mt-0.5 font-display text-lg font-bold text-ink">312</p>
+          </div>
+          <div className="rounded-2xl bg-white p-2.5 shadow-soft">
+            <p className="text-[9px] leading-tight text-muted-foreground">Relances</p>
+            <p className="mt-0.5 font-display text-lg font-bold text-ink">27</p>
           </div>
         </div>
 

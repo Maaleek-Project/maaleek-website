@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { ArrowRight, BarChart3, Megaphone, Palette, Users } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import DashboardMockup from "@/components/mockups/DashboardMockup";
@@ -6,23 +7,23 @@ import { site } from "@/config/site";
 const points = [
   {
     icon: Palette,
-    title: "Des cartes à vos couleurs",
-    text: "Logo, couleurs du recto et du verso, slogan : chaque collaborateur porte l'identité de votre marque.",
+    title: "Un studio de carte de visite",
+    text: "Gabarits, papiers premium, couleurs et logo animé : composez la carte de l'entreprise, elle s'applique à chaque collaborateur.",
   },
   {
     icon: Users,
-    title: "Gestion des collaborateurs",
-    text: "Ajoutez un employé avec son numéro, suivez les arrivées et les départs, gardez un historique clair.",
+    title: "Vos équipes, sans paperasse",
+    text: "Ajoutez un employé avec son numéro. Son réseau est prévenu de son arrivée, et de son départ le jour venu.",
   },
   {
     icon: Megaphone,
-    title: "Stories & publicités",
-    text: "Publiez textes, images ou vidéos de 10 secondes, affichés en stories auprès de vos abonnés.",
+    title: "Votre audience, en direct",
+    text: "Stories, pub de 5 secondes à l'ouverture des cartes et QR code d'abonnement à afficher partout.",
   },
   {
     icon: BarChart3,
-    title: "Statistiques détaillées",
-    text: "Vues totales, personnes uniques, meilleures campagnes : mesurez l'impact de chaque publication.",
+    title: "Des résultats mesurés",
+    text: "Partages de cartes, relances et vues des publicités, par entreprise et par collaborateur.",
   },
 ];
 
@@ -60,18 +61,18 @@ const Business = () => (
         </div>
 
         <Reveal delay={200} className="mt-10 flex flex-wrap gap-3">
-          <a
-            href={`mailto:${site.contact.email}?subject=${encodeURIComponent("Maaleek Business — demande d'information")}`}
+          <Link
+            to="/entreprises"
             className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3.5 font-semibold text-ink transition-all hover:-translate-y-0.5 hover:bg-accent/90"
           >
-            Équiper mon entreprise
+            Découvrir Maaleek Business
             <ArrowRight className="h-4 w-4" />
-          </a>
+          </Link>
           <a
-            href="#faq"
+            href={`mailto:${site.contact.email}?subject=${encodeURIComponent("Maaleek Business — demande de démonstration")}`}
             className="inline-flex items-center gap-2 rounded-full px-6 py-3.5 font-semibold text-white ring-1 ring-white/20 transition-colors hover:bg-white/10"
           >
-            En savoir plus
+            Demander une démo
           </a>
         </Reveal>
       </div>

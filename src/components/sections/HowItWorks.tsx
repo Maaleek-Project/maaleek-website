@@ -5,7 +5,7 @@ const steps = [
   {
     icon: Smartphone,
     title: "Inscrivez-vous en une minute",
-    text: "Téléchargez Maaleek, choisissez votre pays et validez votre compte grâce au code reçu par SMS ou e-mail.",
+    text: "Téléchargez Maaleek, choisissez votre pays et validez votre compte grâce au code reçu par SMS.",
   },
   {
     icon: Contact,
@@ -14,8 +14,8 @@ const steps = [
   },
   {
     icon: QrCode,
-    title: "Échangez et développez votre réseau",
-    text: "Montrez votre QR code ou scannez celui des autres. Chaque carte reçue est rangée automatiquement.",
+    title: "Échangez, puis entretenez",
+    text: "Montrez votre QR code ou scannez celui des autres. Chaque carte est rangée, et Maaleek vous rappelle qui relancer.",
   },
 ];
 

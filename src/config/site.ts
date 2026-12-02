@@ -4,11 +4,15 @@ export const site = {
   tagline: "Avec vous et partout ailleurs.",
   url: "https://discover.maaleek.com",
 
-  // Liens de téléchargement (à remplacer par les liens définitifs des stores)
+  // Liens de téléchargement. Laissez appStore vide tant que l'app iOS n'est pas publiée :
+  // le bouton affiche alors « Bientôt sur l'App Store » au lieu d'un lien mort.
   stores: {
     playStore: "https://play.google.com/store/apps/details?id=com.saush.maaleek",
-    appStore: "#telecharger",
+    appStore: "",
   },
+
+  // Adresse de l'espace entreprise (Maaleek Business). Vide : le lien n'est pas affiché.
+  businessSpaceUrl: "",
 
   contact: {
     email: "maaleekapp@gmail.com",

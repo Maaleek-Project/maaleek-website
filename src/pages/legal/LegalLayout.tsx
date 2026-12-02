@@ -1,5 +1,6 @@
-import { useEffect, type ReactNode } from "react";
-import { Link } from "react-router-dom";
+import { type ReactNode } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { usePageMeta } from "@/hooks/use-page-meta";
 import { site } from "@/config/site";
 import { cn } from "@/lib/utils";
 
@@ -23,12 +24,12 @@ const legalPages = [
 const slug = (i: number) => `section-${i + 1}`;
 
 const LegalLayout = ({ title, intro, sections }: LegalLayoutProps) => {
-  useEffect(() => {
-    document.title = `${title} | Maaleek`;
-    return () => {
-      document.title = "Maaleek | La carte de visite digitale";
-    };
-  }, [title]);
+  const { pathname } = useLocation();
+  usePageMeta({
+    title: `${title} | Maaleek`,
+    description: `${title} de Maaleek, la carte de visite digitale éditée par ${site.publisher.company}.`,
+    path: pathname,
+  });
 
   return (
     <div className="pt-[72px]">

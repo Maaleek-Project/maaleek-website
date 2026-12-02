@@ -37,6 +37,26 @@ const StoreButtons = ({ variant = "dark", className }: StoreButtonsProps) => {
   return (
     <div className={cn("flex flex-wrap items-center gap-3", className)}>
       {stores.map((store) => {
+        // Store pas encore ouvert : badge informatif plutôt qu'un lien qui ne mène nulle part.
+        if (!store.href) {
+          return (
+            <span
+              key={store.label}
+              aria-disabled="true"
+              title="L'application iOS arrive bientôt"
+              className={cn(
+                "inline-flex cursor-default items-center gap-3 rounded-2xl px-5 py-3",
+                variant === "dark" ? "bg-ink/5 text-ink/60 ring-1 ring-ink/10" : "bg-white/10 text-white/70 ring-1 ring-white/20",
+              )}
+            >
+              {store.icon}
+              <span className="flex flex-col leading-none">
+                <span className="text-[10px] font-medium uppercase tracking-wider opacity-70">Bientôt sur</span>
+                <span className="mt-1 font-display text-base font-semibold">l'App Store</span>
+              </span>
+            </span>
+          );
+        }
         const external = store.href.startsWith("http");
         return (
           <a

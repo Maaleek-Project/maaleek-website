@@ -1,14 +1,13 @@
 import {
-  AtSign,
   Bell,
   Building2,
   Globe2,
   Link2,
   Moon,
-  Phone,
-  PhoneCall,
   QrCode,
+  ScanLine,
   Search,
+  Smartphone,
   Star,
   UserCheck,
 } from "lucide-react";
@@ -69,7 +68,7 @@ const Features = () => (
           className="lg:col-span-2"
           icon={Star}
           title="Une carte recto-verso qui vous ressemble"
-          text="Nom, fonction, entreprise, téléphone, e-mail, réseaux sociaux : configurez votre carte une fois, elle vous suit partout. Touchez-la pour la retourner."
+          text="Nom, fonction, téléphone, e-mail, réseaux : configurez votre carte une fois, elle vous suit partout. Sur un papier Coton Luxe, ou aux couleurs de votre entreprise."
         >
           <div className="mt-8 flex flex-1 items-end justify-center">
             <div className="w-full max-w-sm">
@@ -117,20 +116,22 @@ const Features = () => (
           </div>
         </Tile>
 
-        {/* Partage par mail / numéro */}
+        {/* Raccourci de l'icône */}
         <Tile
           delay={80}
-          icon={AtSign}
-          title="Partage à distance"
-          text="Pas de rencontre physique ? Envoyez votre carte en un clic à partir d'une adresse e-mail ou d'un numéro de téléphone."
+          icon={ScanLine}
+          title="Scanner en un geste"
+          text="Restez appuyé sur l'icône Maaleek de votre téléphone et choisissez « Scanner » : la caméra s'ouvre, sans même passer par l'accueil."
         >
-          <div className="mt-8 grid grid-cols-2 gap-2 rounded-2xl bg-muted/70 p-1.5 text-sm font-semibold">
-            <span className="flex items-center justify-center gap-2 rounded-xl bg-white py-2.5 text-primary shadow-soft">
-              <AtSign className="h-4 w-4" /> E-mail
-            </span>
-            <span className="flex items-center justify-center gap-2 py-2.5 text-muted-foreground">
-              <Phone className="h-4 w-4" /> Numéro
-            </span>
+          <div className="mt-8 flex justify-center">
+            <div className="w-48 rounded-2xl bg-white/90 p-1.5 text-sm shadow-large ring-1 ring-border">
+              <div className="flex items-center gap-2.5 rounded-xl bg-primary/10 px-3 py-2.5 font-semibold text-primary">
+                <QrCode className="h-4 w-4" /> Scanner
+              </div>
+              <div className="flex items-center gap-2.5 px-3 py-2.5 text-muted-foreground">
+                <Smartphone className="h-4 w-4" /> Infos sur l'app
+              </div>
+            </div>
           </div>
         </Tile>
 
@@ -139,7 +140,7 @@ const Features = () => (
           delay={160}
           icon={Bell}
           title="Notifications en temps réel"
-          text="Nouvelle demande, carte acceptée, message d'une entreprise : vous êtes prévenu à l'instant."
+          text="Nouvelle demande, carte acceptée, contact qui change d'entreprise : vous êtes prévenu à l'instant."
         >
           <div className="relative mt-8 flex justify-center">
             <span className="absolute h-14 w-14 animate-pulse-ring rounded-full bg-primary/30" />
@@ -187,9 +188,9 @@ const Features = () => (
 
         <Tile
           delay={0}
-          icon={PhoneCall}
-          title="Appel ou e-mail en un geste"
-          text="Joignez un contact directement depuis sa carte, sans rien ressaisir dans votre téléphone."
+          icon={Building2}
+          title="Suivez les entreprises"
+          text="Scannez le QR code d'une entreprise pour vous abonner : ses actualités apparaissent en stories, comme sur vos réseaux préférés."
         />
 
         {/* Confort */}

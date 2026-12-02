@@ -24,8 +24,14 @@ const ScrollManager = () => {
 const SiteLayout = () => (
   <div className="flex min-h-screen flex-col">
     <ScrollManager />
+    <a
+      href="#contenu"
+      className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-ink focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-white"
+    >
+      Aller au contenu
+    </a>
     <Header />
-    <main className="flex-1">
+    <main id="contenu" tabIndex={-1} className="flex-1 outline-none">
       <Outlet />
     </main>
     <Footer />

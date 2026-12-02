@@ -20,8 +20,16 @@ const faqs = [
     a: "Il vous suffit de mettre à jour votre carte dans l'application. Les personnes de votre réseau consultent toujours la version la plus récente de vos coordonnées.",
   },
   {
+    q: "Comment ne pas oublier de relancer un contact ?",
+    a: "Ajoutez une note et programmez un rappel depuis sa carte : Maaleek vous prévient le jour venu. Chaque vendredi, un bilan vous rappelle aussi qui attend encore de vos nouvelles.",
+  },
+  {
+    q: "Comment suivre une entreprise ?",
+    a: "Scannez son QR code avec l'application, ou abonnez-vous depuis l'onglet Entreprises : ses actualités apparaissent alors en stories.",
+  },
+  {
     q: "Comment équiper mon entreprise avec Maaleek Business ?",
-    a: `Écrivez-nous à ${site.contact.email} : notre équipe vous accompagne pour créer votre espace entreprise, personnaliser vos cartes et y ajouter vos collaborateurs.`,
+    a: `Écrivez-nous à ${site.contact.email} ou consultez la page Maaleek Business : nous créons votre espace, vous composez la carte de l'entreprise dans le studio et vous ajoutez vos collaborateurs.`,
   },
   {
     q: "L'application est-elle disponible en anglais ?",

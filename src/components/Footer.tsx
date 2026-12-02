@@ -7,9 +7,17 @@ const columns = [
     title: "Produit",
     links: [
       { label: "Fonctionnalités", href: "/#fonctionnalites" },
+      { label: "Relations & relances", href: "/#relations" },
       { label: "Comment ça marche", href: "/#comment-ca-marche" },
-      { label: "Maaleek Business", href: "/#entreprises" },
       { label: "Télécharger", href: "/#telecharger" },
+    ],
+  },
+  {
+    title: "Entreprises",
+    links: [
+      { label: "Maaleek Business", href: "/entreprises" },
+      { label: "Demander une démo", href: `mailto:${site.contact.email}?subject=${encodeURIComponent("Maaleek Business — demande de démonstration")}` },
+      ...(site.businessSpaceUrl ? [{ label: "Espace entreprise", href: site.businessSpaceUrl }] : []),
     ],
   },
   {
@@ -18,11 +26,6 @@ const columns = [
       { label: "Questions fréquentes", href: "/#faq" },
       { label: "Confidentialité & sécurité", href: "/#confidentialite" },
       { label: "Nous écrire", href: `mailto:${site.contact.email}` },
-    ],
-  },
-  {
-    title: "Légal",
-    links: [
       { label: "Mentions légales", href: "/mentions-legales" },
       { label: "Politique de confidentialité", href: "/politique-confidentialite" },
       { label: "Conditions générales", href: "/conditions-generales" },
@@ -38,7 +41,7 @@ const socials = [
 
 const FooterLink = ({ href, label }: { href: string; label: string }) => {
   const className = "text-sm text-white/60 transition-colors hover:text-white";
-  return href.startsWith("/") && !href.startsWith("/#") ? (
+  return href.startsWith("/") ? (
     <Link to={href} className={className}>
       {label}
     </Link>

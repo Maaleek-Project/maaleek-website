@@ -4,8 +4,8 @@ import { cn } from "@/lib/utils";
 // Aperçu illustratif de l'espace Maaleek Business (valeurs fictives).
 
 const kpis = [
-  { label: "Vues totales", value: "12,4k", trend: "+18 %" },
-  { label: "Personnes uniques", value: "3 870", trend: "+9 %" },
+  { label: "Partages de cartes", value: "2 940", trend: "+18 %" },
+  { label: "Relances (30 j)", value: "612", trend: "+24 %" },
   { label: "Collaborateurs", value: "46", trend: "+4" },
 ];
 

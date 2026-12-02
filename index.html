@@ -4,7 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Maaleek | La carte de visite digitale</title>
-    <meta name="description" content="Créez votre carte de visite digitale, échangez-la d'un scan de QR code et gardez tout votre réseau professionnel au même endroit. Maaleek, avec vous et partout ailleurs." />
+    <meta name="description" content="Créez votre carte de visite digitale, échangez-la d'un scan de QR code et entretenez votre réseau professionnel : relances, rappels et anniversaires au même endroit." />
+    <link rel="canonical" href="https://discover.maaleek.com/" />
     <meta name="author" content="SAUSH SARL" />
     <meta name="theme-color" content="#2577BA" />
     <link rel="icon" href="/favicon.ico" />
@@ -26,6 +27,34 @@
     <meta name="twitter:title" content="Maaleek | La carte de visite digitale" />
     <meta name="twitter:description" content="Votre carte de visite, toujours avec vous. Échangez-la d'un scan et développez votre réseau professionnel." />
     <meta name="twitter:image" content="https://discover.maaleek.com/images/icon.png" />
+
+    <!-- Données structurées : application et éditeur (résultats enrichis des moteurs de recherche) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "name": "Maaleek",
+            "url": "https://discover.maaleek.com",
+            "logo": "https://discover.maaleek.com/images/icon.png",
+            "email": "maaleekapp@gmail.com",
+            "address": { "@type": "PostalAddress", "addressLocality": "Abidjan", "addressCountry": "CI" },
+            "parentOrganization": { "@type": "Organization", "name": "SAUSH SARL" }
+          },
+          {
+            "@type": "MobileApplication",
+            "name": "Maaleek",
+            "operatingSystem": "ANDROID",
+            "applicationCategory": "BusinessApplication",
+            "description": "Carte de visite digitale : échange par QR code, carnet de contacts organisé, relances, rappels et anniversaires.",
+            "inLanguage": ["fr", "en"],
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "XOF" },
+            "downloadUrl": "https://play.google.com/store/apps/details?id=com.saush.maaleek"
+          }
+        ]
+      }
+    </script>
   </head>
 
   <body>
