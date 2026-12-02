@@ -3,6 +3,7 @@ FROM node:20-alpine AS build
 
 WORKDIR /app
 
+
 # Copie les fichiers sources
 COPY package*.json ./
 COPY . .
