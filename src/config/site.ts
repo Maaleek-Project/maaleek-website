@@ -2,7 +2,7 @@
 export const site = {
   name: "Maaleek",
   tagline: "Avec vous et partout ailleurs.",
-  url: "https://discover.maaleek.com",
+  url: "https://maaleek.com",
 
   // Liens de téléchargement. Laissez appStore vide tant que l'app iOS n'est pas publiée :
   // le bouton affiche alors « Bientôt sur l'App Store » au lieu d'un lien mort.

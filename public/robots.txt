@@ -12,5 +12,6 @@ Allow: /
 
 User-agent: *
 Allow: /
+Disallow: /r/
 
-Sitemap: https://discover.maaleek.com/sitemap.xml
+Sitemap: https://maaleek.com/sitemap.xml
