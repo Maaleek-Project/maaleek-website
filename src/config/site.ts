@@ -4,6 +4,9 @@ export const site = {
   tagline: "Avec vous et partout ailleurs.",
   url: "https://maaleek.com",
 
+  // API Maaleek (cartes partagées). Surchargeable au build avec VITE_API_URL.
+  apiUrl: (import.meta.env.VITE_API_URL as string | undefined)?.replace(/\/+$/, "") || "https://api.maaleek.com",
+
   // Liens de téléchargement. Laissez appStore vide tant que l'app iOS n'est pas publiée :
   // le bouton affiche alors « Bientôt sur l'App Store » au lieu d'un lien mort.
   stores: {

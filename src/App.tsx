@@ -7,6 +7,7 @@ import SiteLayout from "./components/SiteLayout";
 import Index from "./pages/Index";
 import BusinessPage from "./pages/BusinessPage";
 import ReferralPage from "./pages/ReferralPage";
+import CompanyQrPage from "./pages/CompanyQrPage";
 import NotFound from "./pages/NotFound";
 import LegalNotice from "./pages/legal/LegalNotice";
 import PrivacyPolicy from "./pages/legal/PrivacyPolicy";
@@ -26,6 +27,7 @@ const App = () => (
             <Route path="/entreprises" element={<BusinessPage />} />
             {/* Lien de partage de carte / parrainage (SMS envoyé depuis l'application) */}
             <Route path="/r/:code" element={<ReferralPage />} />
+            <Route path="/c/:token" element={<CompanyQrPage />} />
             {/* Pages légales, liées depuis l'application mobile */}
             <Route path="/mentions-legales" element={<LegalNotice />} />
             <Route path="/politique-confidentialite" element={<PrivacyPolicy />} />

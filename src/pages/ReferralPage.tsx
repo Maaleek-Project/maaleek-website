@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { ArrowLeft, Check, Copy, Gift, Smartphone, UserPlus, Wallet } from "lucide-react";
+import { ArrowLeft, Check, Contact, Copy, Gift, Mail, Phone, RotateCw, Smartphone, UserPlus, Wallet } from "lucide-react";
+import BusinessCardView from "@/components/card/BusinessCardView";
+import { buildVCard, fetchPublicCard, type CardLookup } from "@/lib/public-card";
 import StoreButtons from "@/components/StoreButtons";
 import { site } from "@/config/site";
 import { usePageMeta } from "@/hooks/use-page-meta";
@@ -14,6 +16,7 @@ const isAndroid = () => /android/i.test(navigator.userAgent);
 /**
  * Lien de partage de carte : https://maaleek.com/r/CODE
  *
+ * - La carte (recto / verso) s'affiche directement, à la charte de l'entreprise du titulaire.
  * - Application installée : « Ouvrir dans Maaleek » ajoute directement la carte.
  * - Sinon : téléchargement, puis inscription avec le code → la carte est offerte
  *   automatiquement et le parrain gagne des cartes.
@@ -23,12 +26,40 @@ const ReferralPage = () => {
   const code = raw.trim().toUpperCase();
   const valid = CODE.test(code);
   const [copied, setCopied] = useState(false);
+  const [lookup, setLookup] = useState<CardLookup | "loading">(valid ? "loading" : { status: "missing" });
+  const [flipped, setFlipped] = useState(false);
+
+  useEffect(() => {
+    if (!valid) return;
+    const ctrl = new AbortController();
+    setLookup("loading");
+    fetchPublicCard(code, ctrl.signal).then(setLookup).catch(() => undefined);
+    return () => ctrl.abort();
+  }, [code, valid]);
+
+  const card = lookup !== "loading" && lookup.status === "found" ? lookup.card : null;
 
   usePageMeta({
-    title: "Une carte de visite vous attend · Maaleek",
-    description: "Ouvrez Maaleek pour recevoir cette carte de visite, ou inscrivez-vous avec le code de parrainage.",
+    title: card ? `Carte de visite de ${card.full_name} · Maaleek` : "Une carte de visite vous attend · Maaleek",
+    description: card
+      ? `${card.full_name}${card.job ? `, ${card.job}` : ""}${card.company ? ` chez ${card.company.name}` : ""} vous partage sa carte de visite Maaleek.`
+      : "Ouvrez Maaleek pour recevoir cette carte de visite, ou inscrivez-vous avec le code de parrainage.",
     path: `/r/${valid ? code : ""}`,
   });
+
+  /** Enregistre la carte dans le répertoire du téléphone (fichier .vcf). */
+  const saveContact = () => {
+    if (!card) return;
+    const blob = new Blob([buildVCard(card)], { type: "text/vcard;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${card.full_name.replace(/[^\p{L}\p{N} _-]/gu, "").trim() || "contact"}.vcf`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
 
   // Page personnelle : pas d'indexation.
   useEffect(() => {
@@ -88,10 +119,86 @@ const ReferralPage = () => {
           <Gift className="h-4 w-4" /> Une carte de visite vous attend
         </span>
         <h1 className="mt-6 font-display text-3xl font-extrabold leading-tight text-foreground sm:text-5xl">
-          On vous a partagé une <span className="text-gradient">carte Maaleek</span>
+          {card ? (
+            <>
+              <span className="text-gradient">{card.full_name}</span> vous partage sa carte
+            </>
+          ) : (
+            <>
+              On vous a partagé une <span className="text-gradient">carte Maaleek</span>
+            </>
+          )}
         </h1>
-        <p className="mx-auto mt-4 max-w-lg text-muted-foreground sm:text-lg">
-          Vous avez déjà l'application ? Ouvrez-la : la carte rejoint votre réseau en un geste.
+
+        {lookup === "loading" && (
+          <div className="mx-auto mt-10 aspect-[85/55] w-full max-w-xl animate-pulse rounded-2xl bg-muted" aria-label="Chargement de la carte" />
+        )}
+
+        {card && (
+          <div className="mx-auto mt-10 w-full max-w-xl">
+            {/* Toucher la carte la retourne ; les liens (téléphone, email, site…) restent cliquables. */}
+            <div
+              role="button"
+              tabIndex={0}
+              onClick={(e) => {
+                if (!(e.target as HTMLElement).closest("a")) setFlipped((f) => !f);
+              }}
+              onKeyDown={(e) => {
+                if (e.target !== e.currentTarget || (e.key !== "Enter" && e.key !== " ")) return;
+                e.preventDefault();
+                setFlipped((f) => !f);
+              }}
+              className="block w-full cursor-pointer rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4"
+              aria-label={flipped ? "Voir le recto de la carte" : "Voir le verso de la carte"}
+            >
+              <BusinessCardView card={card} flipped={flipped} />
+            </div>
+
+            <div className="mt-6 flex items-center justify-center gap-2" role="tablist" aria-label="Face de la carte">
+              {[
+                { label: "Recto", back: false },
+                { label: "Verso", back: true },
+              ].map(({ label, back }) => (
+                <button
+                  key={label}
+                  type="button"
+                  role="tab"
+                  aria-selected={flipped === back}
+                  onClick={() => setFlipped(back)}
+                  className={`rounded-full px-5 py-2 text-sm font-semibold transition-colors ${
+                    flipped === back ? "bg-ink text-white" : "bg-muted text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
+              <span className="ml-2 hidden items-center gap-1 text-xs text-muted-foreground sm:inline-flex">
+                <RotateCw className="h-3.5 w-3.5" /> ou touchez la carte
+              </span>
+            </div>
+
+            <div className="mt-6 flex flex-wrap justify-center gap-3">
+              {card.phone_href && (
+                <a href={card.phone_href} className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-5 py-2.5 text-sm font-semibold text-foreground transition-colors hover:border-primary hover:text-primary">
+                  <Phone className="h-4 w-4" /> Appeler
+                </a>
+              )}
+              {card.email && (
+                <a href={`mailto:${card.email}`} className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-5 py-2.5 text-sm font-semibold text-foreground transition-colors hover:border-primary hover:text-primary">
+                  <Mail className="h-4 w-4" /> Écrire
+                </a>
+              )}
+              <button type="button" onClick={saveContact} className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-5 py-2.5 text-sm font-semibold text-foreground transition-colors hover:border-primary hover:text-primary">
+                <Contact className="h-4 w-4" /> Enregistrer le contact
+              </button>
+            </div>
+          </div>
+        )}
+
+        <p className="mx-auto mt-10 max-w-lg text-muted-foreground sm:text-lg">
+          {card
+            ? "Gardez cette carte dans Maaleek : elle se met à jour toute seule quand ses coordonnées changent."
+            : "Vous avez déjà l'application ? Ouvrez-la : la carte rejoint votre réseau en un geste."}
         </p>
 
         <a
